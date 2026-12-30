@@ -1,0 +1,28 @@
+{
+  "qe_version": "v.7.6",
+  "ecutwfc_Ry": 240.0,
+  "ecutrho_Ry": 960.0,
+  "upf_md5": {
+    "Au": "0f4c7ff4841ea3d6668dbbe9cc620d4d",
+    "Cn": "51c6e53ee201c24464152705e9edc11d"
+  },
+  "au_240_Ry": -295.17332817,
+  "cn_240_Ry": -3335.87898175,
+  "monomer_sum_Ry": -3631.05230992,
+  "cnau_240_status": "interrupted_iter_99_plateau",
+  "cnau_completed_iters": 98,
+  "cnau_best_energy_iter": 46,
+  "cnau_best_energy_Ry": -3631.09904112,
+  "cnau_best_energy_dE_kJmol": -61.346,
+  "cnau_best_acc_iter": 92,
+  "cnau_best_acc_Ry": 3.87e-06,
+  "cnau_best_acc_dE_kJmol": -60.759,
+  "cnau_last_iter": 98,
+  "cnau_last_dE_kJmol": -60.598,
+  "cn_5p_SO_splitting_eV": 214.581,
+  "cn_6p_SO_splitting_eV": 44.138,
+  "cn_6d_SO_splitting_eV": 3.16,
+  "cn_7s_6d52_inversion_eV": 2.59,
+  "cn_HOMO_LUMO_gap_eV": 4.207,
+  "cn_fermi_eV": -3.5231
+}

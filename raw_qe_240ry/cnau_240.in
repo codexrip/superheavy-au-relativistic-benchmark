@@ -1,0 +1,35 @@
+&CONTROL
+  calculation = 'scf',
+  prefix = 'cnau_240',
+  outdir = '/kaggle/working/cnau_240ry/tmp_cnau_240',
+  pseudo_dir = '/kaggle/working/pseudo',
+  disk_io = 'none',
+/
+&SYSTEM
+  ibrav = 1,
+  A = 12.00,
+  nat = 2,
+  ntyp = 2,
+  ecutwfc = 240.0,
+  ecutrho = 960.0,
+  occupations = 'smearing',
+  smearing = 'gaussian',
+  degauss = 0.01,
+  noncolin = .true.,
+  lspinorb = .true.,
+  nosym = .true.,
+  starting_magnetization(1) = 0.2,
+/
+&ELECTRONS
+  conv_thr = 1.0d-7,
+  mixing_beta = 0.3,
+  electron_maxstep = 150,
+/
+ATOMIC_SPECIES
+Au 196.96657 Au_nc-fr-04_pbe_standard.upf
+Cn 285.0 Cn_tantardini__112_Cn__Cn_5spdf_r_fixed.upf
+ATOMIC_POSITIONS (angstrom)
+Au 0.0 0.0 0.0
+Cn 0.0 0.0 2.7500
+K_POINTS (automatic)
+  1 1 1  0 0 0

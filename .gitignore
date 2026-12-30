@@ -1,0 +1,11 @@
+# Excluded stale/incompatible files and archives
+*.zip
+au111_clean.*
+au111_slabs/
+mace_dft_frames.extxyz
+input_tmp.in
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store
