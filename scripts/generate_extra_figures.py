@@ -92,9 +92,9 @@ cn_7p32 = float(np.mean(cn_bands[54:58]))
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 5.6), dpi=300,
                                gridspec_kw={"width_ratios": [1.05, 1.25]})
 
-# Panel A: Spin-orbit splitting comparison (log scale)
-labels = ["Semi-core\n5p", "Semi-core\n5d", "Sub-valence\np (Au 5p / Cn 6p)", "Valence d\n(Au 5d / Cn 6d)"]
-au_so = [au_5p32 - au_5p12, np.nan, au_5p32 - au_5p12, au_5d52 - au_5d32]
+# Panel A: Spin-orbit splitting comparison (log scale; separated into Same-n vs Homologous outer shells)
+labels = ["Same n=5\n5p Shell", "Same n=5\n5d Shell", "Outer p\n(Au 5p / Cn 6p)", "Valence d\n(Au 5d / Cn 6d)"]
+au_so = [au_5p32 - au_5p12, au_5d52 - au_5d32, au_5p32 - au_5p12, au_5d52 - au_5d32]
 cn_so = [cn_5p32 - cn_5p12, cn_5d52 - cn_5d32, cn_6p32 - cn_6p12, cn_6d52 - cn_6d32]
 
 x = np.arange(len(labels))
@@ -116,6 +116,9 @@ ax1.set_ylim(0.8, 520)
 ax1.set_xticks(x)
 ax1.set_xticklabels(labels, fontsize=8.3)
 ax1.set_ylabel("Spin–Orbit Splitting (eV, log scale)")
+ax1.axvline(1.5, color="#888888", ls="--", lw=1.0)
+ax1.text(0.5, 360, "Same n-shell", ha="center", fontsize=7.2, color="#444444", fontweight="bold")
+ax1.text(2.5, 360, "Homologous outer", ha="center", fontsize=7.2, color="#444444", fontweight="bold")
 ax1.set_title("A. Spin–Orbit Splitting: Au vs Cn")
 ax1.grid(axis="y", which="both", alpha=0.25)
 ax1.legend(loc="upper right", fontsize=8.3)

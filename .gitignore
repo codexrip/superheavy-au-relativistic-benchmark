@@ -9,3 +9,12 @@ input_tmp.in
 __pycache__/
 *.pyc
 .DS_Store
+
+# DIRAC binary checkpoints & scratch
+*.tgz
+*.h5
+_scratch/
+
+# Upstream pseudopotentials (do not redistribute)
+*.upf
+*.UPF

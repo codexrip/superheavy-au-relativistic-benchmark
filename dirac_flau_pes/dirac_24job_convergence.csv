@@ -1,0 +1,25 @@
+R_A,Job_Role,Batch,Source_Log,Total_Energy_Ha,Convergence_Status
+2.50,au_gh,M6800_batch_v2z,flau_r250_au_gh.out,-19033.8571223954,Convergence after   15 iterations.
+2.50,dimer,M6800_batch_v2z,flau_r250_dimer.out,-68732.7945783987,Desired convergence limit not reached after   80 iterations but the current convergence is acceptable.
+2.50,fl_gh,M6800_batch_v2z,flau_r250_fl_gh.out,-49698.9235746497,Convergence after   14 iterations.
+2.65,au_gh,M6800_batch_v2z,flau_r265_au_gh.out,-19033.8569622912,Convergence after   16 iterations.
+2.65,dimer,M6800_batch_v2z,flau_r265_dimer.out,-68732.8067351841,Desired convergence limit not reached after   80 iterations but the current convergence is acceptable.
+2.65,fl_gh,M6800_batch_v2z,flau_r265_fl_gh.out,-49698.9235474203,Convergence after   17 iterations.
+2.80,au_gh,runs_dimer_v2z,g_au_fl_au_ghfl_280.out,-19033.8568051470,Convergence after   17 iterations.
+2.80,dimer,runs_dimer_v2z,d_flau_flau_280.out,-68732.8102708843,Desired convergence limit not reached after   80 iterations but the current convergence is acceptable.
+2.80,fl_gh,runs_dimer_v2z,g_fl_fl_gh_280.out,-49698.9235217014,Convergence after   40 iterations.
+2.90,au_gh,M6800_batch_v2z,flau_r290_au_gh.out,-19033.8567006123,Convergence after   15 iterations.
+2.90,dimer,M6800_batch_v2z,flau_r290_dimer.out,-68732.8101605903,Desired convergence limit not reached after   80 iterations but the current convergence is acceptable.
+2.90,fl_gh,M6800_batch_v2z,flau_r290_fl_gh.out,-49698.9235062664,Convergence after   20 iterations.
+3.00,au_gh,runs_dimer_v2z,g_au_fl_au_ghfl_300.out,-19033.8565970269,Convergence after   15 iterations.
+3.00,dimer,runs_dimer_v2z,d_flau_flau_300.out,-68732.8088307322,Desired convergence limit not reached after   80 iterations but the current convergence is acceptable.
+3.00,fl_gh,runs_dimer_v2z,g_fl_fl_gh_300.out,-49698.9234927519,Convergence after   22 iterations.
+3.20,au_gh,M6800_batch_v2z,flau_r320_au_gh.out,-19033.8563996644,Convergence after   15 iterations.
+3.20,dimer,M6800_batch_v2z,flau_r320_dimer.out,-68732.8046768854,Desired convergence limit not reached after   80 iterations but the current convergence is acceptable.
+3.20,fl_gh,M6800_batch_v2z,flau_r320_fl_gh.out,-49698.9234700965,Convergence after   13 iterations.
+3.50,au_gh,M6800_batch_v2z,flau_r350_au_gh.out,-19033.8561440192,Convergence after   15 iterations.
+3.50,dimer,M6800_batch_v2z,flau_r350_dimer.out,-68732.7978139835,Desired convergence limit not reached after   80 iterations but the current convergence is acceptable.
+3.50,fl_gh,M6800_batch_v2z,flau_r350_fl_gh.out,-49698.9234376834,Convergence after   17 iterations.
+4.00,au_gh,M6800_batch_v2z,flau_r400_au_gh.out,-19033.8557505768,Convergence after   15 iterations.
+4.00,dimer,M6800_batch_v2z,flau_r400_dimer.out,-68732.7893524629,Desired convergence limit not reached after   80 iterations but the current convergence is acceptable.
+4.00,fl_gh,M6800_batch_v2z,flau_r400_fl_gh.out,-49698.9233882359,Convergence after   16 iterations.

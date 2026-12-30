@@ -1,0 +1,30 @@
+ Date and time (Linux) : Wed Dec 30 13:18:06 2026
+ relscf error exit - TOO MANY SCF ITERATIONS! !
+
+ Traceback from this point (hfmain_+0x1b51): 16 frames.
+
+ 15   function name:                   hfmain_+0x1b51
+ 14   function name:                    at3dim_+0x8c2
+ 13   function name:                       at3_+0x2a9
+ 12   function name:                   getaos2_+0x6e2
+ 11   function name:                      amfi_+0x933
+ 10   function name:                   amfiin_+0x2a41
+  9   function name:                       +0x10293e3
+  8   function name:   __x2c_2e_soc_interface_MOD_x2c_add_2e_so_corrections+0xc4
+  7   function name:      __dirx2c_MOD_x2c_main+0x703
+  6   function name:                   gmotra_+0x35b8
+  5   function name:                    pamset_+0x144
+  4   function name:                     dirctl_+0xf8
+  3   function name:                     dirac_+0x20d
+  2   function name:                         +0x9607c
+  1   function name:                        main+0x1f
+  0   function name:                         +0x2a1ca
+
+DIRAC pam run in /home/muhammad/relativistic_bench/local_day3/dirac_m6800_batch/flau280_v3z_dimer
+
+ ====  below this line is the stderr stream  ====
+
+  --- SEVERE ERROR, PROGRAM WILL BE ABORTED ---                       
+ relscf error exit - TOO MANY SCF ITERATIONS! !
+Note: The following floating-point exceptions are signalling: IEEE_INVALID_FLAG IEEE_DIVIDE_BY_ZERO IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+STOP 1000

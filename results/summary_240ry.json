@@ -24,5 +24,6 @@
   "cn_6d_SO_splitting_eV": 3.16,
   "cn_7s_6d52_inversion_eV": 2.59,
   "cn_HOMO_LUMO_gap_eV": 4.207,
-  "cn_fermi_eV": -3.5231
+  "cn_fermi_eV": -3.5231,
+  "au_fermi_eV": -5.4912
 }

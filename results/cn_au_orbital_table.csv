@@ -1,0 +1,24 @@
+Element,Shell,Degeneracy,Eigenvalue_eV,Occupancy,Relativistic_Note
+Au,5s (2),2,-107.8309,occupied,semi-core
+Au,5p1/2 (2),2,-71.5410,occupied,semi-core
+Au,5p3/2 (4),4,-55.0675,occupied,5p SO = 16.474 eV
+Au,5d3/2 (4),4,-7.5675,occupied,valence d
+Au,5d5/2 (6),6,-6.0247,occupied,5d SO = 1.543 eV
+Au,"6s (1, occ)",1,-5.8514,occupied,open-shell SOMO
+Au,"6s (1, empty)",1,-5.1379,unoccupied,spin-split 6s partner
+Au,6p1/2 (2),2,-0.9688,unoccupied,virtual
+Cn,5s (2),2,-769.5397,occupied,deep semi-core
+Cn,5p1/2 (2),2,-657.1725,occupied,deep semi-core
+Cn,5p3/2 (4),4,-442.5918,occupied,5p SO = 214.581 eV
+Cn,5d3/2 (4),4,-287.3159,occupied,deep semi-core
+Cn,5d5/2 (6),6,-257.1983,occupied,5d SO = 30.118 eV
+Cn,6s (2),2,-135.7844,occupied,strongly contracted 6s
+Cn,6p1/2 (2),2,-96.1161,occupied,plunges below 5f5/2
+Cn,5f5/2 (6),6,-74.5123,occupied,sub-valence 5f
+Cn,5f7/2 (8),8,-68.2078,occupied,5f SO = 6.304 eV
+Cn,6p3/2 (4),4,-51.9778,occupied,6p SO = 44.138 eV
+Cn,6d3/2 (4),4,-9.6981,occupied,lower 6d SO
+Cn,7s1/2 (2),2,-9.1282,occupied,inverted 2.590 eV below 6d5/2
+Cn,"6d5/2 (6, HOMO)",6,-6.5381,occupied,6d SO = 3.160 eV
+Cn,"7p1/2 (2, LUMO)",2,-2.3307,unoccupied,HOMO-LUMO gap = 4.207 eV
+Cn,7p3/2 (4),4,-0.1677,unoccupied,7p SO = 2.163 eV

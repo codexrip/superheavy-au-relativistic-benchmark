@@ -1,61 +1,86 @@
-# Superheavy–Gold Relativistic Plane-Wave Benchmark (`CnAu` @ 240 Ry)
+# Superheavy–Gold Relativistic Benchmark (`CnAu`, `FlAu`, & Gold Thermochromatography)
 
-Fully relativistic, noncollinear spin–orbit PBE plane-wave benchmark for **Copernicium (`Cn`, Z = 112)**, **Gold (`Au`, Z = 79)**, and the **`CnAu` dimer (2.75 Å)** using **Quantum ESPRESSO `v.7.6`**.
+A reproducible, multi-code relativistic benchmark suite for superheavy–gold interactions built across three pillars:
 
-Every reported number and PNG chart in this repository is parsed directly from the raw Quantum ESPRESSO logs in [`raw_qe_240ry/`](raw_qe_240ry/) and stored in [`results/summary_240ry.json`](results/summary_240ry.json):
+1. **Plane-Wave FR-SO DFT (`Quantum ESPRESSO v.7.6`, 240 Ry):** Isolated `Au`, `Cn`, and the `CnAu` dimer (`2.75 Å`), including full relativistic orbital spectra and an XML bug-fix audit of the upstream `Cn_5spdf_r.upf` pseudopotential.
+2. **All-Electron Relativistic Dimer PES (`DIRAC26.1`, X2C/PBE, `dyall.v2z` CP):** Complete **8-point counterpoise-corrected** potential energy curve (`2.50–4.00 Å`, 24 calculations) for `FlAu`, Morse spectroscopic fit, quantitative BSSE audit, and a documented `dyall.v3z` AMFI failure record.
+3. **Detector Column Modeling (`thermochrom_mc.py`):** Zvara–Eichler microscopic Monte Carlo simulator mapping adsorption enthalpies (`−ΔH_ads`) to deposition temperatures (`T_dep`) along a `310 → 100 K` gold thermochromatography column.
 
-    python3 scripts/analyze_cnau_240.py
-    python3 scripts/generate_extra_figures.py
-    python3 scripts/generate_comparison_figure.py
+Regenerate **every** JSON summary, CSV table, and PNG figure directly from the committed raw logs and inputs:
 
----
-
-## Where This Data & Inputs Came From (Plain-English Provenance)
-
-- **Raw simulation logs ([`raw_qe_240ry/`](raw_qe_240ry/)):** Generated directly by running Quantum ESPRESSO `PWSCF v.7.6` (`mpiexec -n 4`, 4 CPU cores, ~23 GB RAM on Kaggle) on 30 Dec 2026. All 6 input (`.in`) and unmodified output (`.out`) files are committed for full auditability.
-- **Gold pseudopotential (`Au_nc-fr-04_pbe_standard.upf`, MD5 `0f4c7ff4841ea3d6668dbbe9cc620d4d`):** Official PseudoDojo v0.4 fully relativistic norm-conserving ONCVPSP (`Zval = 19` valence electrons).
-- **Copernicium pseudopotential (`Cn_tantardini__112_Cn__Cn_5spdf_r_fixed.upf`, MD5 `51c6e53ee201c24464152705e9edc11d`):** Derived from the published **Tantardini et al. (2024)** PseudoDojo superheavy ONCVPSP (`Cn_5spdf_r.upf`, `Zval = 52` explicit `5s/5p/5d/6s/6p/5f/6d/7s` electrons). The upstream file contains malformed `<*>` / `</*>` XML tags that crash strict XML parsers and `QE 7.6`; this `_fixed` copy patches **only** those XML tags while leaving all radial grids and projector tables untouched.
-- **What `ecutwfc = 240 Ry` (`ecutrho = 960 Ry`) means:** Plane-wave kinetic-energy cutoff controls the spatial grid resolution of electron wavefunctions (similar to DPI/megapixels). While `Au` typically converges near `80–90 Ry`, the deep semi-core shells in `Cn` require `240 Ry` (`225 × 225 × 225` FFT grid, `5.86M` G-vectors; see header of [`raw_qe_240ry/cnau_240.out`](raw_qe_240ry/cnau_240.out)).
+    bash scripts/run_all.sh
+    python3 scripts/verify_repo.py
 
 ---
 
-## Convergence & Results Summary
+## Master Results & Quality Verdicts
 
-| Calculation | Raw Log File | Status | Total Energy (Ry) | SCF Accuracy (Ry) | Magnetization (μB) | Quality Verdict |
+Full machine-readable matrix: [`results/master_benchmark_table.csv`](results/master_benchmark_table.csv).
+
+### Pillar 1 — Quantum ESPRESSO `v.7.6` FR-SO PBE @ `240 Ry`
+
+| Calculation | Raw Proof Log | Status | Total Energy (Ry) | SCF Accuracy (Ry) | Magnetization (μB) | Quality Verdict |
 | :--- | :--- | :--- | ---: | :--- | :--- | :--- |
-| `au_240` | [`raw_qe_240ry/au_240.out`](raw_qe_240ry/au_240.out) | Converged (`!`, 10 iters, 13m 24s) | `-295.17332817` | `< 7e-8` (`~0.00009 kJ/mol`) | `M_tot = 1.00`, `M_abs = 1.06` | **Publication-grade** |
-| `cn_240` | [`raw_qe_240ry/cn_240.out`](raw_qe_240ry/cn_240.out) | Converged (`!`, 1 iter, 6m 08s) | `-3335.87898175` | `< 6e-8` (`~0.00008 kJ/mol`) | closed-shell (`0.00`) | **Publication-grade** |
-| `cnau_240` (2.75 Å) | [`raw_qe_240ry/cnau_240.out`](raw_qe_240ry/cnau_240.out) | Interrupted in iter 99 (~6h 31m, plateau) | `-3631.09904112` (min, iter 46) to `-3631.09847071` (iter 98) | `< 3.87e-06` (`~0.0051 kJ/mol`, best at iter 92) | `M_tot = 0.90` (locked), `M_abs = 1.39` (drifting) | **Usable diagnostic** (no `!` stamp) |
+| `au_240` | [`raw_qe_240ry/au_240.out`](raw_qe_240ry/au_240.out) | Converged (`!`, 10 iters, 13m 24s) | `-295.17332817` | `< 7e-8` (`0.00009 kJ/mol`) | `M_tot = 1.00`, `M_abs = 1.06` | **Publication-grade** |
+| `cn_240` | [`raw_qe_240ry/cn_240.out`](raw_qe_240ry/cn_240.out) | Converged (`!`, 1 iter, 6m 08s) | `-3335.87898175` | `< 6e-8` (`0.00008 kJ/mol`) | closed-shell (`0.00`) | **Publication-grade** |
+| `cnau_240` (2.75 Å) | [`raw_qe_240ry/cnau_240.out`](raw_qe_240ry/cnau_240.out) | Interrupted iter 99 (~6h 31m, plateau) | `-3631.09904112` (min, iter 46) to `-3631.09847071` (iter 98) | `< 3.87e-06` (`0.0051 kJ/mol`, iter 92) | `M_tot = 0.90` (locked), `M_abs = 1.39` (creep) | **Usable diagnostic** (no `!`) |
 
-- **Derived binding energy (computed by [`scripts/analyze_cnau_240.py`](scripts/analyze_cnau_240.py) from `cnau_240.out − au_240.out − cn_240.out`, saved in [`results/summary_240ry.json`](results/summary_240ry.json)):**
-  - Monomer sum (`au_240.out + cn_240.out`): `-3631.05230992 Ry`
-  - **At tightest SCF accuracy (`raw_qe_240ry/cnau_240.out`, iter 92):** **`-60.76 kJ/mol` (`-0.630 eV`)**
-  - **Full plateau proof (`raw_qe_240ry/cnau_240.out`, iters 46–98`):** spans **`-61.35` to `-60.60 kJ/mol`** (total drift = **`0.75 kJ/mol`** across 52 SCF cycles; visualized in [`figures/cnau_240_scf_diagnostics.png`](figures/cnau_240_scf_diagnostics.png)).
-- **Relativistic atomic spectrum ([`raw_qe_240ry/cn_240.out`](raw_qe_240ry/cn_240.out), Fermi level `-3.5231 eV`):** reproduces `7s₁/₂–6d₅/₂` orbital inversion (**2.59 eV**), `6d` SO splitting (**3.16 eV**), `6p` SO splitting (**44.14 eV**, straddling `5f`), `5p` SO splitting (**214.58 eV**), and a **4.21 eV** closed-shell HOMO–LUMO gap (`6d₅/₂ → 7p₁/₂`).
+- **Derived `CnAu` binding energy** ([`results/summary_240ry.json`](results/summary_240ry.json), [`results/cnau_scf_trace.csv`](results/cnau_scf_trace.csv)): **`-60.76 kJ/mol` (`-0.630 eV`)** at tightest SCF accuracy (iter 92); full plateau across iters 46–98 spans **`-61.35` to `-60.60 kJ/mol`** (drift = **`0.75 kJ/mol`**, >5× tighter than `4.184 kJ/mol` chemical accuracy).
+- **Relativistic atomic spectrum** ([`results/cn_au_orbital_table.csv`](results/cn_au_orbital_table.csv)): captures `Cn` `7s₁/₂–6d₅/₂` inversion (**2.59 eV**), `6d` SO splitting (**3.16 eV**), `6p` SO splitting (**44.14 eV**, straddling `5f`), `5p` SO splitting (**214.58 eV**), and a **4.21 eV** closed-shell HOMO–LUMO gap.
 
-### How to Read This Table: Standard DFT Benchmarks (Good vs. Bad)
+### Pillar 2 — `DIRAC26.1` X2C/PBE `FlAu` 8-Point Counterpoise PES (`dyall.v2z`)
 
-| Column / Metric | Standard Acceptance Criteria in Plane-Wave DFT | Why Our Numbers Pass or Flag a Warning |
+Full raw Hartree totals, BSSE drifts, and convergence audit for all 24 jobs: [`dirac_flau_pes/flau_dirac_8pt_table.csv`](dirac_flau_pes/flau_dirac_8pt_table.csv), [`dirac_flau_pes/dirac_24job_convergence.csv`](dirac_flau_pes/dirac_24job_convergence.csv), and [`dirac_flau_pes/flau_dirac_morse_summary.json`](dirac_flau_pes/flau_dirac_morse_summary.json).
+
+| Fitted Constant / Audit Metric | Value | Proof File |
 | :--- | :--- | :--- |
-| **Total Energy (Ry)** | Raw total energies are **not** comparable across different codes or `.upf` files; only energy *differences* at identical settings are physical (`1 Ry = 1312.75 kJ/mol`). | `au_240.in`, `cn_240.in`, and `cnau_240.in` share identical `240 Ry` cutoffs, `12 Å` box, PBE functional, and UPFs, making `E(CnAu) − E(Au) − E(Cn)` physically valid. |
-| **SCF Accuracy (`conv_thr`)** | **Tight / publication:** `< 1e-6` to `1e-8 Ry` (`< 0.0013 kJ/mol`) with formal `!`.<br>**Diagnostic:** `< 1e-5 Ry` (`< 0.013 kJ/mol`).<br>**Unusable:** `> 1e-3 Ry` (`> 1.3 kJ/mol`). | `au_240` and `cn_240` beat `1e-7 Ry` cleanly. `cnau_240` reached `< 3.87e-6 Ry` (`0.0051 kJ/mol`) at iter 92—accurate enough for a single-point energy bracket, but not formally converged for forces. |
-| **Plateau Spread vs. Chemical Accuracy** | Standard **"chemical accuracy"** is **`4.184 kJ/mol` (`1 kcal/mol`)**; DFT functional differences on heavy dimers are typically `5–20 kJ/mol`. | `cnau_240.out` stayed within **`0.75 kJ/mol`** over 52 iterations (iters 46–98)—more than **5× tighter than chemical accuracy**. |
-| **Total Magnetization (`M_tot`)** | Free `Au` (`5d¹⁰ 6s¹`) must equal **`1.00 μB`**; closed-shell `Cn` (`6d¹⁰ 7s²`) must equal **`0.00 μB`**. | Both monomers hit exact physical ground states (`1.00` and `0.00 μB`). In `cnau_240.out`, `M_tot` locks cleanly at `0.90 μB` from iter 32 onward (10% relativistic spin–orbit quenching). |
-| **Absolute Magnetization (`M_abs`)** | Should plateau flat upon convergence. Monotonic drift indicates numerical mixing instability. | `cnau_240.out` shows `M_abs` creeping from `1.05` (iter 1) to `1.39 μB` (iter 98) under default `plain` mixing (`beta = 0.30`). Reruns must switch to `mixing_mode = 'local-TF'`, `mixing_beta = 0.15`. |
+| **Equilibrium bond length ($R_e$)** | **`2.859 Å`** | [`dirac_flau_pes/flau_dirac_morse_summary.json`](dirac_flau_pes/flau_dirac_morse_summary.json) |
+| **Well depth ($D_e$) / ZPE-corrected ($D_0$)** | **`78.98 kJ/mol` (`0.819 eV`)** / **`78.41 kJ/mol`** | [`dirac_flau_pes/flau_dirac_morse_summary.json`](dirac_flau_pes/flau_dirac_morse_summary.json) |
+| **Harmonic frequency ($\omega_e$) / ZPE** | **`94.1 cm⁻¹`** / `0.56 kJ/mol` (`Fl-289 + Au-197`) | [`dirac_flau_pes/flau_dirac_morse_summary.json`](dirac_flau_pes/flau_dirac_morse_summary.json) |
+| **Morse fit RMSE (8 points, `2.50–4.00 Å`)** | **`0.789 kJ/mol`** | [`figures/flau_dirac_pes_morse.png`](figures/flau_dirac_pes_morse.png) |
+| **Counterpoise BSSE drift (`2.50` vs `4.00 Å`)** | **`4.09 kJ/mol`** (`Au_gh`: `3.60`, `Fl_gh`: `0.49` — 7.4× stronger on `Au`) | [`figures/flau_bsse_and_force.png`](figures/flau_bsse_and_force.png) |
+| **Convergence status (24 jobs)** | All 16 ghost runs converged (`13–20 iters`, `<1e-8`); all 8 dimers met DIRAC *acceptable* (`<1e-6`, 80 iters) | [`dirac_flau_pes/r290_convergence_excerpt.txt`](dirac_flau_pes/r290_convergence_excerpt.txt) |
+| **`dyall.v3z` triple-zeta test (`2.80 Å`)** | Aborted at `9 s` (`32` linearly dependent functions deleted → AMFI `relscf` iteration limit, not RAM) | [`dirac_flau_pes/v3z_amfi_abort_excerpt.txt`](dirac_flau_pes/v3z_amfi_abort_excerpt.txt) |
+
+### Pillar 3 — Zvara–Eichler Gold Thermochromatography Monte Carlo (`310 → 100 K`, 32 cm)
+
+Generated by [`thermochrom_mc/thermochrom_mc.py`](thermochrom_mc/thermochrom_mc.py) (`2500` atoms/case, `seed = 42`); full table in [`thermochrom_mc/thermochrom_results.csv`](thermochrom_mc/thermochrom_results.csv) and sweep in [`thermochrom_mc/thermochrom_sweep.csv`](thermochrom_mc/thermochrom_sweep.csv).
+
+| Reference System | `−ΔH_ads` (kJ/mol) | $t_{1/2}$ (s) | Median $T_{\mathrm{dep}}$ (IQR, K) | Cryo Trap (`<110 K`) | Column Behavior |
+| :--- | ---: | ---: | :---: | ---: | :--- |
+| `Hg-185 (Ref 98 kJ/mol)` | `98.00` | `49.0` | **`308.9`** (`307.8–309.5`) | `0.0%` | Inlet-saturated (~309 K) |
+| `Cn-283 (Ref 52 kJ/mol)` | `52.00` | `4.0` | **`230.5`** (`223.1–241.7`) | `0.0%` | Resolved along column |
+| `Fl-289 (Weak 42 kJ/mol)` | `42.00` | `1.9` | **`195.1`** (`185.8–227.1`) | `0.0%` | Resolved along column |
+| `Fl-289 (Strong 78 kJ/mol)` | `78.00` | `1.9` | **`308.7`** (`307.4–309.4`) | `0.0%` | Inlet-saturated (~309 K) |
+| `Pb-212 (Ref 200 kJ/mol)` | `200.00` | `30.0` | **`308.9`** (`307.8–309.5`) | `0.0%` | Inlet-saturated (~309 K) |
+
+> **Important interpretation note:** All systems with `−ΔH_ads > 75 kJ/mol` (`Hg-185`, `Pb-212`, and strong-binding `Fl-289`) saturate at the **`~309 K` warm inlet ceiling** because atoms stick immediately upon entering the column. Current inputs are **literature/reference surface enthalpies**—not newly computed periodic `Au(111)` DFT slab energies (pending Kaggle NB 3 & NB 4).
+
+---
+
+## Provenance & Upstream UPF Bug Proof
+
+- **QE raw logs ([`raw_qe_240ry/`](raw_qe_240ry/)):** `Quantum ESPRESSO v.7.6` (`mpiexec -n 4`, 4 CPU cores, ~23 GB RAM, 30 Dec 2026).
+- **DIRAC raw inputs & logs ([`dirac_flau_pes/`](dirac_flau_pes/)):** `DIRAC26.1` (`OMP_NUM_THREADS=4`, 2 GB RAM workspace on local M6800 workstation). Distances `2.80` and `3.00 Å` originate from the verified `runs_dimer` v2z CP batch; distances `2.50, 2.65, 2.90, 3.20, 3.50, 4.00 Å` originate from the M6800 PES batch. All 8 distances carry exact raw Hartree totals and inputs.
+- **Pseudopotential provenance (MD5 from QE logs):**
+  - `Au_nc-fr-04_pbe_standard.upf`: `0f4c7ff4841ea3d6668dbbe9cc620d4d` (PseudoDojo v0.4 FR-SO, `Zval = 19`)
+  - `Cn_tantardini__112_Cn__Cn_5spdf_r_fixed.upf`: `51c6e53ee201c24464152705e9edc11d` (XML-only patch of Tantardini et al. 2024 `Cn_5spdf_r.upf`, `Zval = 52`)
+- **Reproducible UPF bug-report proof ([`upf_patch_proof/`](upf_patch_proof/)):** Contains [`checksums.txt`](upf_patch_proof/checksums.txt), [`cn_upf_xml_fix.diff`](upf_patch_proof/cn_upf_xml_fix.diff), and [`xml_parser_proof.txt`](upf_patch_proof/xml_parser_proof.txt) proving that standard Python XML parsing rejects the original upstream file (`<*>` tags) while accepting the patched copy with zero numerical grid modifications.
 
 ---
 
 ## How to Use This Benchmark (and What Not to Use It For)
 
 **Intended use:**
-- **Plane-wave pseudopotential validation:** Confirm via [`raw_qe_240ry/cn_240.out`](raw_qe_240ry/cn_240.out) and [`raw_qe_240ry/au_240.out`](raw_qe_240ry/au_240.out) that `Cn_tantardini__112_Cn__Cn_5spdf_r_fixed.upf` reproduces Copernicium's relativistic shell structure (`7s₁/₂–6d₅/₂` inversion, giant `5p`/`6p`/`6d` spin–orbit splittings) inside Quantum ESPRESSO.
-- **Computational recipe & troubleshooting:** Reuse our `ecutwfc = 240 Ry` finding and `cnau_240.out` mixing diagnosis (`local-TF`, `mixing_beta = 0.15`) to avoid multi-hour spin-sloshing stalls in open-shell superheavy vacuum cells.
-- **240 Ry isolated-atom `E0` references:** Use `au_240.out` (`-295.17332817 Ry`) and `cn_240.out` (`-3335.87898175 Ry`) *only* for datasets computed at the exact same `240 Ry` cutoff, `0.01 Ry` Gaussian smearing, PBE functional, and UPFs.
+- Validate `Cn_5spdf_r_fixed.upf` relativistic shell structure and high-cutoff (`240 Ry`) energetics in Quantum ESPRESSO.
+- Reuse the `cnau_240.out` mixing diagnosis (`local-TF`, `mixing_beta = 0.15`) to prevent vacuum spin-sloshing stalls.
+- Benchmark plane-wave `Fl` pseudopotentials (e.g., `Fl-6spd_r`) against an all-electron relativistic `DIRAC26.1` `FlAu` potential energy curve (`Re = 2.859 Å`, `De = 78.98 kJ/mol`, BSSE-corrected).
+- Use `thermochrom_mc.py` with `--nb3` / `--nb4` flags to convert periodic `Au(111)` slab adsorption energies into predicted detector temperature distributions.
 
 **Do NOT use this benchmark for:**
-- **Direct JINR surface-adsorption claims:** [`raw_qe_240ry/cnau_240.out`](raw_qe_240ry/cnau_240.out) models a 2-atom vacuum dimer (`CnAu`), not a periodic `Au(111)` metal surface.
-- **Training 90 Ry MACE / MLIP datasets:** Never mix these `240 Ry` energies into `90 Ry` slab training sets—mismatched plane-wave cutoffs shift total energies by tens of eV and corrupt fitted adsorption energies.
-- **Force or geometry optimization:** `cnau_240.in` is a fixed-distance (`2.75 Å`) single-point SCF without forces (`tprnfor` off) and stopped before a formal `!` stamp.
+- **Direct JINR surface-adsorption claims:** Both `cnau_240.out` and `dirac_flau_pes/` model **2-atom vacuum dimers**, not periodic `Au(111)` metal surfaces.
+- **Training 90 Ry MACE / MLIP slab potentials:** Never mix `240 Ry` QE total energies or the `dyall.v2z` vacuum `FlAu` Morse force curve into periodic `90 Ry` `Au(111)` MACE datasets.
+- **Strict QE geometry/force optimization:** `cnau_240.in` is a fixed-distance (`2.75 Å`) single-point SCF without forces and stopped before a formal `!` stamp.
 
 ---
 
@@ -63,52 +88,87 @@ Every reported number and PNG chart in this repository is parsed directly from t
 
 | Reference / Ecosystem | Published Baseline | What Differs / What Our Files Prove |
 | :--- | :--- | :--- |
-| **Tantardini et al. (2024)** (*Comput. Phys. Commun.* 295, 109002) | Published superheavy ONCVPSPs including `Cn_5spdf_r.upf` (`Zval = 52`). | 1) Upstream `Cn_5spdf_r.upf` fails XML parsing (`<*>` tags); patching only the tags (`MD5: 51c6e53ee201c24464152705e9edc11d`) yields 1-step SCF convergence in [`raw_qe_240ry/cn_240.out`](raw_qe_240ry/cn_240.out).<br>2) Explicit `5s/5p/5d/6s/6p/5f` shells make `Cn` hard, requiring `240 Ry` (`ecutrho = 960 Ry`) rather than `70–90 Ry`. |
-| **Quantum ESPRESSO (`PWSCF`)** | Ubuntu default `QE 6.7MaX` package; default `mixing_mode = 'plain'` (`beta = 0.30`). | 1) `QE 6.7MaX` aborts on modern PseudoDojo FR-SO UPFs (`lmaxx = 3` / mesh header error), whereas **`QE 7.6`** succeeds.<br>2) Default `plain` mixing (`beta = 0.30`) stalls `cnau_240.out` via spin-density sloshing (`M_abs` creep); `local-TF` with `beta = 0.15` is required for vacuum superheavy dimers. |
-| **Relativistic Wavefunction & DFT Literature** (Zaitsevskii et al. 2010; Borschevsky, Pershina et al. 2014) | `CnAu` vacuum dimer: `CCSD(T)+ΔSO = 0.39 eV` (`37.6 kJ/mol`), `RDFT/PBE0 = 0.39 eV`, `RDFT/BP = 0.47 eV` (`45.3 kJ/mol`); Borschevsky et al. (2014) documented ~60% relativistic GGA overbinding vs. `CCSD(T)`. | Our `QE 7.6` PBE-SO diagnostic result from [`raw_qe_240ry/cnau_240.out`](raw_qe_240ry/cnau_240.out) (iter 92: **`60.76 kJ/mol` / `0.630 eV`**, plateau `60.60–61.35 kJ/mol`, parsed in [`results/summary_240ry.json`](results/summary_240ry.json)) matches that expected ~60% GGA overbinding trend (`0.39 eV × 1.60 = 0.62 eV`), showing plane-wave FR-SO PBE behaves consistently with all-electron relativistic GGA. |
-| **JINR / PSI COLD Thermochromatography** (Eichler et al., *Nature* 2007; *Angew. Chem.* 2008) | Measured adsorption enthalpy of single `Cn` atoms on polycrystalline Au surfaces: `−ΔH_ads = 52 (+4/−3) kJ/mol` (`0.54 eV`). | [`raw_qe_240ry/cnau_240.out`](raw_qe_240ry/cnau_240.out) (`60.8 kJ/mol`) is a **2-atom vacuum dimer**, not a bulk Au surface. Direct JINR validation requires periodic `Au(111)` slab models (with dispersion corrections) coupled to Monte Carlo chromatography simulations. |
+| **Tantardini et al. (2024)** (*Comput. Phys. Commun.* 295, 109002) | PseudoDojo superheavy ONCVPSPs including `Cn_5spdf_r.upf` (`Zval = 52`). | Upstream `Cn_5spdf_r.upf` fails strict XML parsing ([`upf_patch_proof/xml_parser_proof.txt`](upf_patch_proof/xml_parser_proof.txt)); patching only `<*>` tags yields 1-step convergence in [`raw_qe_240ry/cn_240.out`](raw_qe_240ry/cn_240.out). Explicit `5s–5f` semi-core shells require `240 Ry` rather than `70–90 Ry`. |
+| **Quantum ESPRESSO (`PWSCF`)** | Ubuntu `QE 6.7MaX` default; default `plain` mixing (`beta = 0.30`). | `QE 6.7MaX` aborts on modern FR-SO UPFs whereas **`QE 7.6`** succeeds. Default `plain` mixing stalls open-shell `CnAu` via spin-density sloshing (`M_abs` creep in `cnau_240.out`); `local-TF` (`beta = 0.15`) is required. |
+| **Relativistic Theory (`CnAu`)** (Zaitsevskii 2010; Borschevsky & Pershina 2014) | `CCSD(T)+ΔSO = 0.39 eV` (`37.6 kJ/mol`), `RDFT/BP = 0.47 eV`; relativistic GGA documented to overbind `CnAu` by ~60% vs. `CCSD(T)`. | Our QE `PBE-SO` plateau (`60.76 kJ/mol` / `0.630 eV` in `cnau_240.out`) sits right on that expected ~60% GGA overbinding trend (`0.39 × 1.60 = 0.62 eV`). |
+| **`DIRAC26.1` Basis & BSSE (`FlAu`)** | Standard `dyall.v2z` / `dyall.v3z` all-electron relativistic basis sets. | `dyall.v3z` aborts in 9 s at `2.80 Å` due to linear dependence → AMFI `relscf` failure ([`v3z_amfi_abort_excerpt.txt`](dirac_flau_pes/v3z_amfi_abort_excerpt.txt)). Across `2.50–4.00 Å`, `dyall.v2z` exhibits **`4.09 kJ/mol`** BSSE (`7.4×` larger on `Au` than `Fl`), proving counterpoise correction is essential. |
+| **JINR / PSI COLD Experiments** (Eichler 2007/08; Yakushev 2014/22) | `Cn/Au`: `−ΔH_ads = 52 (+4/−3) kJ/mol`; `Fl/Au` debate between weak (~42) and strong (~78 kJ/mol) binding. | `thermochrom_mc.py` shows weak `Fl-289` (`195.1 K`) deposits well below `Cn-283` (`230.5 K`), whereas strong `Fl-289` (`308.7 K`) saturates at the warm inlet alongside `Hg-185` and `Pb-212`. Direct DFT validation awaits periodic `Au(111)` slabs. |
+
+---
+
+## Project Roadmap
+
+- [x] **QE `v.7.6` 240 Ry FR-SO `Cn`/`Au`/`CnAu` benchmark** & `Cn_5spdf_r.upf` XML bug proof
+- [x] **`DIRAC26.1` X2C/PBE `FlAu` 8-point CP-corrected PES** (`dyall.v2z`), BSSE audit & `v3z` failure record
+- [x] **Zvara–Eichler gold thermochromatography Monte Carlo** baseline & calibration curve
+- [ ] **Kaggle NB 1:** Uniform 90 Ry Group 12/14 dimers (`HgAu`, `PbAu`, `FlAu`), `projwfc.x` PDOS & ionization atlas
+- [ ] **Kaggle NB 2:** Full `Cn` `70 → 240 Ry` cutoff curve + converged `CnAu` (`2.80 Å`), `Cn₂`, `FlCn`
+- [ ] **Kaggle NB 3 & NB 4:** Periodic `Au(111)` slabs (`PBE` & `PBE+D3`, fcc/atop/bridge + `O/Au(111)`) fed directly into `thermochrom_mc.py`
+- [ ] **Kaggle NB 5 & MACE:** 17-element relativistic homolog atlas + merged `Au(111)` MACE MLIP training
 
 ---
 
 ## Figures
 
-### Benchmark Comparison vs. Published Relativistic Theory & JINR/PSI Experiment
+### 1. Repository Scope Overview (Vacuum Dimers vs. Gold Surface Regime)
 
-![Benchmark Comparison vs. Published Relativistic Theory & JINR/PSI Experiment](figures/literature_comparison.png)
+![1. Repository Scope Overview (Vacuum Dimers vs. Gold Surface Regime)](figures/method_scope_overview.png)
 
-### Au vs Cn Relativistic Comparison
+### 2. CnAu Dimer Benchmark vs. Published Relativistic Theory & JINR/PSI Expt.
 
-![Au vs Cn Relativistic Comparison](figures/au_vs_cn_relativity.png)
+![2. CnAu Dimer Benchmark vs. Published Relativistic Theory & JINR/PSI Expt.](figures/literature_comparison.png)
 
-### Copernicium Frontier Relativistic Levels
+### 3. Au vs. Cn Relativistic Comparison (Spin–Orbit Splitting & Valence Inversion)
 
-![Copernicium Frontier Relativistic Levels](figures/cn_relativistic_levels.png)
+![3. Au vs. Cn Relativistic Comparison (Spin–Orbit Splitting & Valence Inversion)](figures/au_vs_cn_relativity.png)
 
-### Copernicium Full Orbital Spectrum (6p straddling 5f)
+### 4. Copernicium Frontier Relativistic Levels (7s–6d Inversion)
 
-![Copernicium Full Orbital Spectrum (6p straddling 5f)](figures/cn_full_spectrum.png)
+![4. Copernicium Frontier Relativistic Levels (7s–6d Inversion)](figures/cn_relativistic_levels.png)
 
-### CnAu 240 Ry SCF Plateau & Spin-Sloshing Diagnostics
+### 5. Copernicium Full 52-Electron Spectrum (6p Straddling 5f)
 
-![CnAu 240 Ry SCF Plateau & Spin-Sloshing Diagnostics](figures/cnau_240_scf_diagnostics.png)
+![5. Copernicium Full 52-Electron Spectrum (6p Straddling 5f)](figures/cn_full_spectrum.png)
 
-### CnAu Full SCF History & 12 Å Periodic Cell
+### 6. CnAu 240 Ry SCF Plateau & Spin-Sloshing Diagnostics
 
-![CnAu Full SCF History & 12 Å Periodic Cell](figures/cnau_full_trace_and_geometry.png)
+![6. CnAu 240 Ry SCF Plateau & Spin-Sloshing Diagnostics](figures/cnau_240_scf_diagnostics.png)
 
-### Au 10-Step Convergence & QE Wall-Time Breakdown
+### 7. CnAu Full SCF History & 12 Å Periodic Cell
 
-![Au 10-Step Convergence & QE Wall-Time Breakdown](figures/au_240_and_timing.png)
+![7. CnAu Full SCF History & 12 Å Periodic Cell](figures/cnau_full_trace_and_geometry.png)
+
+### 8. Au 10-Step Convergence & QE Wall-Time Breakdown
+
+![8. Au 10-Step Convergence & QE Wall-Time Breakdown](figures/au_240_and_timing.png)
+
+### 9. FlAu 8-Point DIRAC26.1 Relativistic PES, Morse Fit & Residuals
+
+![9. FlAu 8-Point DIRAC26.1 Relativistic PES, Morse Fit & Residuals](figures/flau_dirac_pes_morse.png)
+
+### 10. FlAu Counterpoise BSSE Audit & Vacuum Dimer Restoring Force
+
+![10. FlAu Counterpoise BSSE Audit & Vacuum Dimer Restoring Force](figures/flau_bsse_and_force.png)
+
+### 11. Simulated Gold Thermochromatography Deposition Profiles
+
+![11. Simulated Gold Thermochromatography Deposition Profiles](figures/gold_thermochrom_predictions.png)
+
+### 12. Gold Thermochromatography Calibration Curve (T_dep vs. −ΔH_ads)
+
+![12. Gold Thermochromatography Calibration Curve (T_dep vs. −ΔH_ads)](figures/thermochrom_calibration_curve.png)
 
 ---
 
-## Scope Note
+## Scope & Exclusion Note
 
-This repository archives only the 240 Ry FR-SO `Cn`/`Au`/`CnAu` benchmark logs, parsing scripts, and figures. Stale `au111_clean.*` crash logs from an earlier Ubuntu `QE 6.7MaX` environment and the isolated 240 Ry 2-atom `mace_dft_frames.extxyz` file (cutoff-incompatible with 90 Ry `Au(111)` slab training sets) are intentionally excluded via `.gitignore`.
+Stale `au111_clean.*` crash logs (`QE 6.7MaX`), isolated 240 Ry `mace_dft_frames.extxyz`, binary DIRAC checkpoints (`*.tgz`, `*.h5`), and full upstream `.upf` files are intentionally excluded via `.gitignore`.
 
 ## References
 
-1. R. Eichler et al., *Chemical characterization of element 112*, Nature **447**, 72–75 (2007); *Thermochemical and Physical Properties of Element 112*, Angew. Chem. Int. Ed. **47**, 3262–3266 (2008).
-2. A. Zaitsevskii, C. van Wüllen, A. Rusakov, and C. Teichteil, *Adsorption of element 112 on the gold surface: Many-body wave function versus density functional theory*, J. Chem. Phys. **132**, 081102 (2010).
+1. R. Eichler et al., *Chemical characterization of element 112*, Nature **447**, 72–75 (2007); Angew. Chem. Int. Ed. **47**, 3262–3266 (2008).
+2. A. Zaitsevskii, C. van Wüllen, A. Rusakov, and C. Teichteil, *Adsorption of element 112 on the gold surface*, J. Chem. Phys. **132**, 081102 (2010).
 3. A. Borschevsky, V. Pershina, E. Eliav, and U. Kaldor, *Relativistic coupled cluster study of diatomic compounds of Hg, Cn, and Fl*, J. Chem. Phys. **141**, 084301 (2014).
 4. C. Tantardini, M. Iliaš, M. Giantomassi, A. G. Kvashnin, V. Pershina, and X. Gonze, *Generating and grading 34 optimised norm-conserving Vanderbilt pseudopotentials for actinides and super-heavy elements in the PseudoDojo*, Comput. Phys. Commun. **295**, 109002 (2024).
+5. T. Saue et al., *The DIRAC code for relativistic molecular calculations*, J. Chem. Phys. **152**, 204104 (2020); K. G. Dyall, *Relativistic double-zeta, triple-zeta, and quadruple-zeta basis sets*, Theor. Chem. Acc. (2004–2012).
+6. I. Zvára, *Simulation of thermochromatographic processes by the Monte Carlo method*, Radiochim. Acta **38**, 95–101 (1985); A. Yakushev et al., *Superheavy Element Flerovium (Element 114) Is a Volatile Metal*, Inorg. Chem. **53**, 1624–1629 (2014); Front. Chem. **10**, 976635 (2022).

@@ -114,7 +114,7 @@ ax_top = ax.twiny()
 ax_top.set_xlim(0, 86 / EV_TO_KJMOL)
 ax_top.set_xlabel("Energy Magnitude (eV)")
 
-ax.set_title("Cn–Au Benchmark vs. Published Relativistic Theory & JINR/PSI Experiment",
+ax.set_title("CnAu Dimer Benchmark (QE 7.6 @ 240 Ry) vs. Published Theory & JINR/PSI Surface Expt.",
              fontsize=11.8, fontweight="bold", pad=14)
 
 plt.tight_layout()

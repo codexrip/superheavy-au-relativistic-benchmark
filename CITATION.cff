@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Superheavy-Gold Relativistic Benchmark (QE v7.6 CnAu 240 Ry, DIRAC v26.1 FlAu CP PES & Gold Thermochromatography MC)"
+message: "If you use these benchmark logs, scripts, or derived tables, please cite this repository."
+type: dataset
+authors:
+  - given-names: "Muhammad Ammar"
+    family-names: "Hamza"
+    alias: "codexrip"
+repository-code: "https://github.com/codexrip/superheavy-au-relativistic-benchmark"
+date-released: "2026-12-30"
+license: MIT
+keywords:
+  - quantum-espresso
+  - dirac
+  - relativistic-chemistry
+  - superheavy-elements
+  - copernicium
+  - flerovium
+  - thermochromatography

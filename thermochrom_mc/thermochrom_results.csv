@@ -1,0 +1,6 @@
+System,minus_dH_ads_kJmol,half_life_s,median_T_dep_K,q25_T_dep_K,q75_T_dep_K,cryo_trap_pct,inlet_saturated,Input_Source
+Hg-185 (Ref 98 kJ/mol),98.00,49.0,308.9,307.8,309.5,0.0,True,literature_ref
+Cn-283 (Ref 52 kJ/mol),52.00,4.0,230.5,223.1,241.7,0.0,False,literature_ref
+Fl-289 (Weak 42 kJ/mol),42.00,1.9,195.1,185.8,227.1,0.0,False,literature_ref
+Fl-289 (Strong 78 kJ/mol),78.00,1.9,308.7,307.4,309.4,0.0,True,literature_ref
+Pb-212 (Ref 200 kJ/mol),200.00,30.0,308.9,307.8,309.5,0.0,True,literature_ref

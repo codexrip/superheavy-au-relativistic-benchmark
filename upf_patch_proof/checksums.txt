@@ -1,0 +1,7 @@
+# SHA-256 checksums
+7ca6f6676c1d49764eb23fcd1e2b0c8710e24eb360f4cd6a450b4d5e613cdbe7  Cn_tantardini__112_Cn__Cn_5spdf_r.upf
+aea776aeaf786d1eb0512ca0216bfa1fdec1d99f4a0a63bb0e4e252169662eb2  Cn_tantardini__112_Cn__Cn_5spdf_r_fixed.upf
+
+# MD5 checksums
+dd2e862b6da88712ff236e1c5feb6e1a  Cn_tantardini__112_Cn__Cn_5spdf_r.upf
+51c6e53ee201c24464152705e9edc11d  Cn_tantardini__112_Cn__Cn_5spdf_r_fixed.upf

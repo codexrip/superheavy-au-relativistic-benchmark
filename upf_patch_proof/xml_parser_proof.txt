@@ -1,0 +1,2 @@
+FAIL  Cn_tantardini__112_Cn__Cn_5spdf_r.upf: ParseError: not well-formed (invalid token): line 7702, column 12
+PASS  Cn_tantardini__112_Cn__Cn_5spdf_r_fixed.upf: valid XML

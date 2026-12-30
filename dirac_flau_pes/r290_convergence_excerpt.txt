@@ -1,0 +1,10 @@
+   20. iteration,  total energy:        -49326.750114520037
+   21. iteration,  total energy:        -49326.750119158547
+   21. iteration,  total energy:        -49326.750114520459
+  Desired convergence:1.000D-08
+  Allowed convergence:1.000D-06
+* ERGVAL - convergence in total energy
+* Desired convergence limit not reached after   80 iterations but the current convergence is acceptable.
+                                   TOTAL ENERGY
+   Other contributions to the total energy
+   Total energy                             :    -68732.810160590263
